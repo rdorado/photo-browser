@@ -1,0 +1,76 @@
+.bar {
+  position: fixed;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-floating);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 14px;
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-overlay);
+  border: 1px solid var(--border-default);
+  color: #ffffff;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.counterIcon {
+  color: #a5b4fc;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.barBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.barBtn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.barBtnWarn {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+.barBtnSuccess {
+  background-color: var(--status-success);
+  color: #ffffff;
+}
+
+.closeBtn {
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  color: #94a3b8;
+  display: inline-flex;
+}
+
+.closeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}

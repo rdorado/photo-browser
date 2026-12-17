@@ -1,0 +1,46 @@
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surface Hierarchy (VS Code / Figma Desktop inspired) */
+  --bg-workbench: #0d1117;
+  --bg-titlebar: #161b22;
+  --bg-sidebar: #13171f;
+  --bg-panel: #161b22;
+  --bg-surface: #1c222d;
+  --bg-surface-elevated: #222936;
+  --bg-input: #0d1117;
+  --bg-hover: rgba(177, 186, 196, 0.1);
+  --bg-active: rgba(99, 102, 241, 0.18);
+  --bg-overlay: rgba(8, 10, 15, 0.92);
+  --bg-scrim: rgba(0, 0, 0, 0.65);
+
+  /* Borders */
+  --border-subtle: rgba(240, 246, 252, 0.08);
+  --border-default: rgba(240, 246, 252, 0.14);
+  --border-strong: rgba(240, 246, 252, 0.24);
+  --border-focus: #6366f1;
+
+  /* Typography */
+  --text-primary: #e6edf3;
+  --text-secondary: #9ba6b2;
+  --text-muted: #6e7681;
+  --text-on-accent: #ffffff;
+
+  /* Accents */
+  --accent-primary: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-text: #a5b4fc;
+
+  /* Semantic Status */
+  --status-success: #2ea043;
+  --status-success-soft: rgba(46, 160, 67, 0.16);
+  --status-warning: #d29922;
+  --status-warning-soft: rgba(210, 153, 34, 0.16);
+  --status-danger: #f85149;
+  --status-danger-soft: rgba(248, 81, 73, 0.16);
+
+  /* Scrollbar */
+  --scrollbar-thumb: rgba(155, 166, 178, 0.24);
+  --scrollbar-thumb-hover: rgba(155, 166, 178, 0.42);
+}

@@ -1,0 +1,176 @@
+.card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-md);
+}
+
+.cardSelected {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px var(--accent-primary), var(--shadow-md);
+  transform: scale(0.99);
+}
+
+.thumbWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.card:hover .thumbImg {
+  transform: scale(1.04);
+}
+
+.selectBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.card:hover .selectBadge {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.selectBadgeActive {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent) !important;
+}
+
+.quickActions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover .quickActions {
+  opacity: 1;
+}
+
+.overlayBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  transition: background-color var(--transition-fast);
+}
+
+.overlayBtn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.overlayBtnFav {
+  background-color: var(--status-warning);
+}
+
+.hoverMeta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 8px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover .hoverMeta {
+  opacity: 1;
+}
+
+.metaPill {
+  background-color: rgba(0, 0, 0, 0.45);
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.footer {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.favStar {
+  color: var(--status-warning);
+  flex-shrink: 0;
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.aspectChip {
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-panel);
+  color: var(--text-secondary);
+}

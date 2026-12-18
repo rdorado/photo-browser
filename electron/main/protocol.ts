@@ -1,21 +1,22 @@
 import fs from 'fs';
+import fsPromises from 'fs/promises';
 import path from 'path';
-import { net, protocol } from 'electron';
-import { pathToFileURL } from 'url';
+import { protocol } from 'electron';
 
 export const MEDIA_SCHEME = 'media-asset';
 
-const ALLOWED_EXTENSIONS = new Set([
-  '.jpg',
-  '.jpeg',
-  '.png',
-  '.webp',
-  '.gif',
-  '.svg',
-  '.bmp',
-  '.tiff',
-  '.avif',
-]);
+const MIME_TYPES: Record<string, string> = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.bmp': 'image/bmp',
+  '.tiff': 'image/tiff',
+  '.tif': 'image/tiff',
+  '.avif': 'image/avif',
+};
 
 export function registerMediaProtocolPrivileges(): void {
   protocol.registerSchemesAsPrivileged([
@@ -26,6 +27,8 @@ export function registerMediaProtocolPrivileges(): void {
         secure: true,
         supportFetchAPI: true,
         stream: true,
+        corsEnabled: true,
+        bypassCSP: true,
       },
     },
   ]);
@@ -42,7 +45,8 @@ export function registerMediaProtocolHandler(): void {
 
       const normalizedPath = path.resolve(rawPath);
       const ext = path.extname(normalizedPath).toLowerCase();
-      if (!ALLOWED_EXTENSIONS.has(ext)) {
+      const mimeType = MIME_TYPES[ext];
+      if (!mimeType) {
         return new Response('Unsupported media extension', { status: 403 });
       }
 
@@ -50,7 +54,15 @@ export function registerMediaProtocolHandler(): void {
         return new Response('File not found', { status: 404 });
       }
 
-      return net.fetch(pathToFileURL(normalizedPath).toString());
+      const fileBuffer = await fsPromises.readFile(normalizedPath);
+      return new Response(new Uint8Array(fileBuffer), {
+        status: 200,
+        headers: {
+          'Content-Type': mimeType,
+          'Content-Length': String(fileBuffer.byteLength),
+          'Cache-Control': 'no-cache',
+        },
+      });
     } catch {
       return new Response('Invalid media request', { status: 400 });
     }

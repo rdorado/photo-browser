@@ -56,6 +56,7 @@ export const TitleBar: React.FC<TitleBarProps> = ({ filteredCount, firstFiltered
     if (e.target.files && e.target.files.length > 0) {
       importBrowserFiles(e.target.files);
     }
+    e.target.value = '';
   };
 
   return (

@@ -91,6 +91,9 @@ export const useRasterStore = create<RasterState>((set, get) => ({
       selectedIds: [],
       inspectedImageId: null,
       lightboxImageId: null,
+      activeTag: '',
+      searchQuery: '',
+      filterState: DEFAULT_FILTERS,
     });
   },
 

@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, Info, Star } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { CheckCircle2, ImageOff, Info, Star } from 'lucide-react';
 import type { ImageItem } from '@shared/types/media';
 import styles from './ImageCard.module.css';
 
@@ -14,6 +14,12 @@ interface ImageCardProps {
 
 export const ImageCard: React.FC<ImageCardProps> = React.memo(
   ({ image, isSelected, onSelect, onOpenLightbox, onOpenInspector, onToggleFavorite }) => {
+    const [hasError, setHasError] = useState(false);
+
+    useEffect(() => {
+      setHasError(false);
+    }, [image.url]);
+
     return (
       <article
         onClick={(e) => onSelect(image.id, e.ctrlKey || e.metaKey || e.shiftKey)}
@@ -21,15 +27,19 @@ export const ImageCard: React.FC<ImageCardProps> = React.memo(
         className={`${styles.card} ${isSelected ? styles.cardSelected : ''}`}
       >
         <div className={styles.thumbWrap}>
-          <img
-            src={image.url}
-            alt={image.name}
-            loading="lazy"
-            className={styles.thumbImg}
-            onError={(e) => {
-              (e.target as HTMLElement).style.display = 'none';
-            }}
-          />
+          {hasError ? (
+            <div className={styles.errorFallback} title={`Unable to load ${image.name}`}>
+              <ImageOff size={22} />
+            </div>
+          ) : (
+            <img
+              src={image.url}
+              alt={image.name}
+              decoding="async"
+              className={styles.thumbImg}
+              onError={() => setHasError(true)}
+            />
+          )}
 
           <div className={`${styles.selectBadge} ${isSelected ? styles.selectBadgeActive : ''}`}>
             <CheckCircle2 size={13} />

@@ -57,6 +57,9 @@ export function createMainWindow(): BrowserWindow {
     if (devServerUrl && targetUrl.startsWith(devServerUrl)) {
       return;
     }
+    if (!app.isPackaged && (targetUrl.startsWith('http://localhost:') || targetUrl.startsWith('http://127.0.0.1:'))) {
+      return;
+    }
     if (targetUrl.startsWith('file://')) {
       return;
     }

@@ -132,7 +132,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ images }) => {
                 onDoubleClick={() => handleOpenLightbox(img.id)}
                 className={`${styles.masonryItem} ${isSelected ? styles.masonryItemSelected : ''}`}
               >
-                <img src={img.url} alt={img.name} loading="lazy" className={styles.masonryImg} />
+                <img src={img.url} alt={img.name} decoding="async" className={styles.masonryImg} />
                 <div className={styles.masonryOverlay}>
                   <div className={styles.masonryTop}>
                     <span className={styles.masonryName}>{img.name}</span>
